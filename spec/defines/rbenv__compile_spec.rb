@@ -1,6 +1,7 @@
 require 'spec_helper'
 
 describe 'rbenv::compile', :type => :define do
+  let(:pre_condition) { "rbenv::install { '#{user}': user => '#{user}' }" }
   let(:user)         { 'tester' }
   let(:ruby_version) { '1.9.3-p125' }
   let(:title)        { "rbenv::compile::#{user}::#{ruby_version}" }

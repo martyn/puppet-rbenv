@@ -1,6 +1,7 @@
 require 'spec_helper'
 
 describe 'rbenv::plugin::rbenvvars', :type => :define do
+  let(:pre_condition) { "rbenv::install { '#{user}': user => '#{user}' }" }
   let(:user)      { 'tester' }
   let(:title)     { user }
 

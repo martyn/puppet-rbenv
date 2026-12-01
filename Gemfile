@@ -1,8 +1,9 @@
 source "https://rubygems.org"
 
-version = ENV.key?('PUPPET_VERSION') ? "= #{ENV['PUPPET_VERSION']}" : ['>= 2.7']
+versions = ['~> 8.10']
+versions << "= #{ENV['PUPPET_VERSION']}" if ENV.key?('PUPPET_VERSION')
 
-gem 'puppet', version
+gem 'puppet', *versions
 gem 'rspec-puppet'
 gem 'puppet-lint'
 gem 'rake'

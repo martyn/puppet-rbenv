@@ -4,22 +4,22 @@ describe 'rbenv::dependencies' do
   let(:title) { 'rbenv::dependencies' }
 
   context 'Ubuntu' do
-    let(:facts) { {:osfamily => 'debian'} }
+    let(:facts) { {:os => { 'family' => 'Debian' }} }
     it { should include_class('rbenv::dependencies::ubuntu') }
   end
 
   context 'RedHat' do
-    let(:facts) { {:osfamily => 'redhat'} }
+    let(:facts) { {:os => { 'family' => 'RedHat' }} }
     it { should include_class('rbenv::dependencies::centos') }
   end
 
   context 'Suse' do
-    let(:facts) { {:osfamily => 'suse'} }
+    let(:facts) { {:os => { 'family' => 'Suse' }} }
     it { should include_class('rbenv::dependencies::suse') }
   end
 
   context 'Amazon Linux' do
-    let(:facts) { {:osfamily => 'Linux'} }
+    let(:facts) { {:os => { 'family' => 'Linux' }} }
     it { should include_class('rbenv::dependencies::centos') }
   end
 end
