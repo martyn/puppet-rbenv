@@ -3,8 +3,10 @@ require 'spec_helper'
 describe 'rbenv::dependencies' do
   let(:title) { 'rbenv::dependencies' }
 
-  context 'Ubuntu' do
-    let(:facts) { {:os => { 'family' => 'Debian' }} }
+  context 'current Debian' do
+    let(:facts) { {:os => { 'family' => 'Debian', 'distro' => { 'codename' => 'bookworm' } }} }
+    it { should contain_package('libreadline-dev').with_ensure('installed') }
+    it { should contain_package('git').with_name('git') }
     it { should include_class('rbenv::dependencies::ubuntu') }
   end
 
