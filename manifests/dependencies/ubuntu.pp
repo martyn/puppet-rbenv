@@ -3,14 +3,17 @@ class rbenv::dependencies::ubuntu {
   if ! defined(Package['libc6-dev'])        { package { 'libc6-dev':        ensure => installed } }
   if ! defined(Package['bison'])            { package { 'bison':            ensure => installed } }
   if ! defined(Package['openssl'])          { package { 'openssl':          ensure => installed } }
-  case $::lsbdistcodename {
+  case $facts.dig('os', 'distro', 'codename') {
     lenny: {
       if ! defined(Package['libreadline5'])     { package { 'libreadline5':     ensure => installed } }
       if ! defined(Package['libreadline5-dev']) { package { 'libreadline5-dev': ensure => installed } }
     }
-    default : {
+    squeeze, wheezy, jessie, lucid, precise, trusty, xenial: {
       if ! defined(Package['libreadline6'])     { package { 'libreadline6':     ensure => installed } }
       if ! defined(Package['libreadline6-dev']) { package { 'libreadline6-dev': ensure => installed } }
+    }
+    default: {
+      if ! defined(Package['libreadline-dev']) { package { 'libreadline-dev': ensure => installed } }
     }
   }
   if ! defined(Package['zlib1g'])           { package { 'zlib1g':           ensure => installed } }
@@ -20,6 +23,12 @@ class rbenv::dependencies::ubuntu {
   if ! defined(Package['libxml2-dev'])      { package { 'libxml2-dev':      ensure => installed } }
   if ! defined(Package['libxslt1-dev'])     { package { 'libxslt1-dev':     ensure => installed, alias =>'libxslt-dev' } }
   if ! defined(Package['autoconf'])         { package { 'autoconf':         ensure => installed } }
-  if ! defined(Package['git'])              { package { 'git':              ensure => installed, name => 'git-core' } }
+  if ! defined(Package['git']) {
+    $git_package = $facts.dig('os', 'distro', 'codename') ? {
+      /^(lenny|lucid)$/ => 'git-core',
+      default           => 'git',
+    }
+    package { 'git': ensure => installed, name => $git_package }
+  }
   if ! defined(Package['curl'])             { package { 'curl':             ensure => installed } }
 }
